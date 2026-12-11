@@ -1,0 +1,402 @@
+import type { Aufgabe, AufgabeKomma, Kapitel } from '../types';
+import { auswahl, mischen } from '../lib/zufall';
+
+// Grundlage: Unterlage „Zeichensetzung – Übersicht für die Deutsch-Matura“ (A. Achatz) und amtliches Regelwerk.
+
+const abschnitte: Kapitel['abschnitte'] = [
+  {
+    id: 'ueberblick',
+    titel: 'Die Satzzeichen auf einen Blick',
+    text: 'Zeichensetzung ist Teil der **normativen Sprachrichtigkeit** – einer der vier Bereiche, nach denen deine Matura-Texte beurteilt werden. Satzzeichen gliedern deinen Text und machen ihn lesbar. Die meisten Fehler passieren beim Komma, deshalb steht es im Mittelpunkt dieses Kapitels.',
+    tabelle: {
+      kopf: ['Zeichen', 'Hauptregel', 'Beispiel'],
+      zeilen: [
+        ['Punkt', 'schließt Aussagesätze ab', 'Die Matura beginnt im Mai.'],
+        ['Fragezeichen', 'schließt direkte Fragen ab', 'Wann beginnt die Matura?'],
+        ['Rufzeichen', 'Ausruf, Aufforderung, Anrede', 'Lies die Aufgabe genau!'],
+        ['Komma', 'gliedert Aufzählungen, Nebensätze, Einschübe', 'Ich hoffe, dass du kommst.'],
+        ['Strichpunkt', 'stärker als ein Komma, schwächer als ein Punkt', 'Er lernt; sie übt.'],
+        ['Doppelpunkt', 'kündigt Folgendes an', 'Merke: Die Grundzeit bleibt Präsens.'],
+        ['Gedankenstrich', 'Einschub, Pause, Zuspitzung', 'Die Matura – ein Meilenstein – beginnt.'],
+        ['Anführungszeichen', 'wörtliche Rede, Zitat', 'Sie sagte: „Ich komme.“'],
+      ],
+    },
+    merke: 'In Österreich heißt das Ausrufezeichen amtlich **Rufzeichen**. Deutsche Anführungszeichen stehen **unten „ und oben “**.',
+  },
+  {
+    id: 'aufzaehlung',
+    titel: 'Komma bei Aufzählungen',
+    text: 'Gleichrangige Wörter oder Wortgruppen trennst du mit Komma. **Vor und, oder, sowie** steht in der Aufzählung **kein** Komma – sie ersetzen das Komma.',
+    beispiele: [
+      ['Ich lese Zeitungen, Bücher und Blogs.', 'kein Komma vor „und“'],
+      ['Wir brauchen Schrauben, Muttern sowie Unterlegscheiben.', 'kein Komma vor „sowie“'],
+      ['Er arbeitet sorgfältig, schnell und zuverlässig.', 'gleichrangige Adjektive'],
+      ['Wir trafen uns um sieben, besprachen den Auftrag und begannen sofort.', 'auch Satzteile mit Verb werden aufgezählt'],
+    ],
+    achtung: ['Äpfel, Birnen, und Nüsse', 'Äpfel, Birnen und Nüsse'],
+  },
+  {
+    id: 'einschub',
+    titel: 'Komma bei Anrede, Ausruf und Einschub',
+    text: 'Anreden und Ausrufe trennst du vom Rest des Satzes ab. **Einschübe und Zusätze** (z. B. Appositionen, nachgestellte Erklärungen) stehen **beidseitig** zwischen Kommas – das zweite Komma wird am häufigsten vergessen.',
+    beispiele: [
+      ['Lena, komm bitte her!', 'Anrede'],
+      ['Ja, ich habe die Unterlagen bekommen.', 'Ausruf / Bekräftigung'],
+      ['Wien, die Hauptstadt Österreichs, ist groß.', 'Einschub (Apposition) beidseitig'],
+      ['Unser Ausbildner, ein erfahrener Werkzeugmacher, kontrolliert jedes Werkstück.', 'Einschub beidseitig'],
+    ],
+    achtung: ['Wien, die Hauptstadt Österreichs ist groß.', 'Wien, die Hauptstadt Österreichs, ist groß.'],
+  },
+  {
+    id: 'nebensatz',
+    titel: 'Komma bei Nebensätzen',
+    text: 'Nebensätze trennst du immer vom Hauptsatz ab. Du erkennst sie am **Einleitewort** (dass, weil, wenn, obwohl, damit, ob, als, nachdem, während, wie …) oder am **Relativpronomen** (der, die, das, welcher …) – und daran, dass das **Verb am Ende** steht.\n\nSteht der Nebensatz **in der Mitte**, braucht er ein Komma **vorne und hinten**.',
+    beispiele: [
+      ['Ich glaube, dass der Text wichtig ist.', 'Nebensatz nach dem Hauptsatz'],
+      ['Weil die Lieferung zu spät kam, stand die Produktion still.', 'Nebensatz vor dem Hauptsatz'],
+      ['Der Text, den wir lesen, ist aktuell.', 'eingeschobener Relativsatz: zwei Kommas'],
+      ['Er fragt, ob die Matura schwer ist.', 'indirekte Frage – kein Fragezeichen'],
+    ],
+    achtung: ['Der Text, den wir lesen ist aktuell.', 'Der Text, den wir lesen, ist aktuell.'],
+    merke: '**das oder dass?** Kannst du das Wort durch *dieses*, *jenes* oder *welches* ersetzen, schreibst du *das*. Sonst ist es die Konjunktion *dass* – und davor steht ein Komma.',
+  },
+  {
+    id: 'konjunktionen',
+    titel: 'Sätze mit Konjunktionen verbinden',
+    text: 'Bei **entgegenstellenden** Konjunktionen steht ein Komma, bei **anreihenden** nicht.',
+    tabelle: {
+      kopf: ['Wort', 'Komma?', 'Beispiel'],
+      zeilen: [
+        ['aber, sondern, doch, jedoch', '**Komma**', 'Er lernt viel, aber er ist nervös.'],
+        ['denn', '**Komma**', 'Sie lernt, denn die Matura naht.'],
+        ['und, oder', 'kein Komma (zwischen zwei Hauptsätzen freiwillig)', 'Er liest(,) und sie schreibt.'],
+        ['sowie, beziehungsweise', 'kein Komma', 'Texte sowie Aufgaben prüfen.'],
+        ['sowohl … als auch, weder … noch, entweder … oder', 'kein Komma', 'Er hat weder gelesen noch geschrieben.'],
+      ],
+    },
+    achtung: ['Das Wetter war schlecht aber wir gingen wandern.', 'Das Wetter war schlecht, aber wir gingen wandern.'],
+  },
+  {
+    id: 'infinitiv',
+    titel: 'Komma bei Infinitivgruppen (zu + Verb)',
+    text: 'Bei Wortgruppen mit **zu + Infinitiv** ist das Komma in drei Fällen **Pflicht**:\n– sie beginnen mit **um, ohne, statt, anstatt, außer, als**\n– sie hängen von einem **Substantiv** ab (die Absicht, … zu …)\n– sie werden durch ein **Verweiswort** angekündigt (darauf, daran, es …)\n\nIn allen anderen Fällen ist das Komma **freigestellt** – setzt du es, machst du nichts falsch.',
+    beispiele: [
+      ['Sie lernt viel, um die Matura zu bestehen.', 'um … zu'],
+      ['Er hat die Absicht, früh zu beginnen.', 'abhängig vom Substantiv „Absicht“'],
+      ['Ich freue mich darauf, dich zu sehen.', 'Verweiswort „darauf“'],
+      ['Er versuchte(,) die Maschine allein zu reparieren.', 'freigestellt'],
+    ],
+    achtung: ['Sie lernt um zu bestehen.', 'Sie lernt, um zu bestehen.'],
+  },
+  {
+    id: 'kein-komma',
+    titel: 'Wann steht kein Komma?',
+    text: 'Genauso wichtig wie richtige Kommas: keine überflüssigen setzen.\n– **Zwischen Subjekt und Prädikat** steht nie ein Komma, auch wenn das Subjekt lang ist.\n– **Vergleich mit als/wie ohne eigenes Verb:** kein Komma (größer als er). Hat der Vergleich ein Verb, ist er ein Nebensatz: Komma (größer, als ich dachte).\n– **Lange Satzanfänge ohne Verb** (Nach der langen Schicht in der Halle …) werden nicht abgetrennt.',
+    beispiele: [
+      ['Die meisten Lehrlinge im zweiten Lehrjahr besuchen im Februar die Berufsschule.', 'langes Subjekt – trotzdem kein Komma'],
+      ['Er ist größer als sein Bruder.', 'Vergleich ohne Verb'],
+      ['Die Prüfung war leichter, als ich gedacht hatte.', 'Vergleich mit Verb = Nebensatz'],
+    ],
+    achtung: ['Die Autorin, kritisiert die Medien.', 'Die Autorin kritisiert die Medien.'],
+  },
+  {
+    id: 'satzende',
+    titel: 'Punkt, Fragezeichen, Rufzeichen',
+    tabelle: {
+      kopf: ['Zeichen', 'Regel', 'Typischer Fehler'],
+      zeilen: [
+        ['Punkt', 'Aussagesätze und indirekte Fragen: *Er fragt, ob die Matura schwer ist.*', 'Punkt nach Überschriften'],
+        ['Fragezeichen', 'direkte Fragen, auch rhetorische: *Ist das wirklich notwendig?*', 'Fragezeichen nach einer indirekten Frage'],
+        ['Rufzeichen', 'Ausruf, Aufforderung, Anrede: *Beachte die Wortzahl!*', 'Häufung „!!!“ – in der Matura sparsam einsetzen'],
+      ],
+    },
+  },
+  {
+    id: 'doppelpunkt',
+    titel: 'Doppelpunkt, Strichpunkt, Gedankenstrich',
+    tabelle: {
+      kopf: ['Zeichen', 'Regel', 'Typischer Fehler'],
+      zeilen: [
+        ['Doppelpunkt', 'kündigt Folgendes an; nach dem Doppelpunkt **groß** weiter, wenn ein vollständiger Satz folgt: *Merke: Die Grundzeit bleibt Präsens.*', '„Wir brauchen: Zeit und Geld.“ – hier wird nichts angekündigt'],
+        ['Strichpunkt', 'trennt gleichrangige Sätze stärker als ein Komma: *Die einen lernen allein; die anderen üben in Gruppen.*', '„…; weil …“ – vor einem Nebensatz steht ein Komma'],
+        ['Gedankenstrich', 'Einschub (paarweise) oder Pause (einzeln); langer Strich **–**: *Die Matura – für viele ein Meilenstein – beginnt im Mai.*', 'Bindestrich (-) statt Gedankenstrich (–)'],
+      ],
+    },
+    merke: 'Beim Schreiben mit der Hand: Mach den Gedankenstrich deutlich länger als den Bindestrich und lass links und rechts Platz.',
+  },
+  {
+    id: 'anfuehrung',
+    titel: 'Wörtliche Rede und Zitate',
+    text: '**Wörtliche Rede** steht in Anführungszeichen „…“, ein Zitat im Zitat in halben Anführungszeichen ‚…‘.',
+    beispiele: [
+      ['Sie sagte: „Ich komme später.“', 'Begleitsatz davor → Doppelpunkt'],
+      ['„Ich komme später“, sagte sie.', 'Begleitsatz danach → Komma nach dem Anführungszeichen'],
+      ['„Kommst du?“, fragte er.', 'Frage- und Rufzeichen bleiben, Komma trotzdem'],
+      ['„Ich komme“, sagte er, „aber etwas später.“', 'eingeschobener Begleitsatz'],
+    ],
+    merke: '**Zitate** in Analyse und Interpretation: wörtlich und genau, mit Zeilenangabe – *Der Autor spricht von einer „Datenflut“ (Z. 4).* Auslassungen markierst du mit […]. **Indirekte Rede** steht ohne Anführungszeichen und im Konjunktiv I: *Sie sagte, sie komme später.*',
+  },
+  {
+    id: 'textsorten',
+    titel: 'Zeichensetzung in den Matura-Textsorten',
+    tabelle: {
+      kopf: ['Textsorte', 'Worauf achten', 'Beispiel'],
+      zeilen: [
+        ['Zusammenfassung', 'indirekte Rede ohne Anführungszeichen, Komma bei dass', 'Die Autorin meint, es gebe Handlungsbedarf.'],
+        ['Textanalyse', 'Zitate mit Zeilenangabe, Auslassung […]', 'Die Metapher „Datenflut“ (Z. 4) verstärkt …'],
+        ['Textinterpretation', 'Zitate belegen, direkte Rede korrekt', 'Er flüstert: „Es ist vorbei.“'],
+        ['Erörterung', 'Nebensätze abtrennen, Doppelpunkt zur Ankündigung', 'Dafür spricht: Es spart Zeit.'],
+        ['Kommentar', 'rhetorische Fragen, Gedankenstrich als Stilmittel', 'Wer zahlt am Ende? Wir alle.'],
+        ['Leserbrief', 'Anrede mit Komma, danach klein weiter', 'Sehr geehrte Redaktion, ich schreibe …'],
+        ['Meinungsrede', 'Anrede; Fragen und Rufzeichen sparsam', 'Liebe Gäste, heute geht es um uns!'],
+      ],
+    },
+    merke: 'Faustregel: Zeichen gezielt einsetzen. Zitate genau und mit Quelle, Redewiedergabe ohne Anführungszeichen.',
+  },
+  {
+    id: 'top6',
+    titel: 'Die 6 häufigsten Fehler',
+    text: '– **Komma bei dass:** Nebensätze mit dass, weil, wenn brauchen ein Komma.\n– **Komma vor und:** In Aufzählungen steht vor und/oder kein Komma.\n– **Einschub:** Zusätze und Einschübe beidseitig abtrennen.\n– **Subjekt – Prädikat:** Dazwischen steht kein Komma.\n– **Vergleich:** Vor als/wie nur dann ein Komma, wenn ein Nebensatz folgt: größer als er.\n– **Zitat:** Zitate in Anführungszeichen setzen und die Quelle angeben.',
+  },
+  {
+    id: 'checkliste',
+    titel: 'Checkliste vor der Abgabe',
+    text: 'Nimm dir am Ende der Matura ein paar Minuten nur für die Zeichensetzung. Lies deinen Text dafür Satz für Satz.\n– Alle Nebensätze abgetrennt? Einschübe beidseitig?\n– um/ohne/statt + zu geprüft?\n– Kein Komma vor „und“ in Aufzählungen? Keines zwischen Subjekt und Prädikat?\n– Punkt, Fragezeichen, Rufzeichen richtig – und Rufzeichen sparsam?\n– Keine indirekte Frage mit Fragezeichen?\n– Doppelpunkt nur bei Ankündigung? Gedankenstrich (–) paarweise?\n– Zitate genau und mit Quelle? Anführungszeichen geschlossen? Redewiedergabe ohne Anführungszeichen?',
+  },
+];
+
+const k = (id: string, satz: string, regel: string, erklaerung?: string): AufgabeKomma => ({
+  id, typ: 'komma', frage: 'Setze die fehlenden Kommas.', satz, regel, erklaerung,
+});
+
+/** Komma-Training: „,“ = Pflicht, „(,)“ = freigestellt. */
+const kommaPool: AufgabeKomma[] = [
+  k('k01', 'Er kaufte Brot, Milch und Käse.', 'aufzaehlung', 'Aufzählung: Komma zwischen den Gliedern, vor „und“ keines.'),
+  k('k02', 'Der Autor, der den Text verfasste, kritisiert die Medien.', 'nebensatz', 'Eingeschobener Relativsatz: Komma vorne **und** hinten.'),
+  k('k03', 'Sie lernt viel, um die Matura zu bestehen.', 'infinitiv', '„um … zu“ – Komma ist Pflicht.'),
+  k('k04', 'Ich hoffe, dass du morgen pünktlich kommst.', 'nebensatz', 'Vor „dass“ steht ein Komma.'),
+  k('k05', 'Das Wetter war schlecht, aber wir gingen wandern.', 'konjunktionen', 'Vor „aber“ steht immer ein Komma.'),
+  k('k06', 'Die Fräsmaschine, die seit Montag defekt ist, wird morgen repariert.', 'nebensatz', 'Relativsatz in der Satzmitte: zwei Kommas.'),
+  k('k07', 'Weil die Lieferung zu spät kam, stand die Produktion still.', 'nebensatz', 'Der Nebensatz steht vorne – Komma vor dem Hauptsatz.'),
+  k('k08', 'Der Meister erklärte uns, wie man die Toleranzen misst.', 'nebensatz', 'Nebensatz mit „wie“ (Verb am Ende).'),
+  k('k09', 'Lieber Herr Berger, vielen Dank für Ihren Kommentar.', 'einschub', 'Die Anrede wird abgetrennt.'),
+  k('k10', 'Ohne die Schutzbrille aufzusetzen, darf niemand an die Drehbank.', 'infinitiv', '„ohne … zu“ – Komma ist Pflicht.'),
+  k('k11', 'Unser Ausbildner, ein erfahrener Werkzeugmacher, kontrolliert jedes Werkstück.', 'einschub', 'Apposition: beidseitig abtrennen.'),
+  k('k12', 'Ich arbeite Montag, Dienstag und Mittwoch im Betrieb.', 'aufzaehlung'),
+  k('k13', 'Wir brauchen Schrauben, Muttern sowie Unterlegscheiben.', 'aufzaehlung', 'Vor „sowie“ steht kein Komma.'),
+  k('k14', 'Nicht der Lehrer, sondern die Schülerin hat den Fehler gefunden.', 'konjunktionen', 'Vor „sondern“ steht ein Komma.'),
+  k('k15', 'Ich weiß nicht, ob die Prüfung schwer wird.', 'nebensatz', 'Indirekte Frage mit „ob“ = Nebensatz.'),
+  k('k16', 'Der Text ist kurz, jedoch sehr anspruchsvoll.', 'konjunktionen', 'Vor „jedoch“ steht ein Komma.'),
+  k('k17', 'Wenn du Fragen hast, melde dich bei mir.', 'nebensatz'),
+  k('k18', 'Er versuchte(,) die Maschine allein zu reparieren.', 'infinitiv', 'Kein um/ohne/statt, kein Substantiv, kein Verweiswort: Das Komma ist freigestellt.'),
+  k('k19', 'Sie hatte den Plan, sich selbstständig zu machen.', 'infinitiv', 'Die Infinitivgruppe hängt vom Substantiv „Plan“ ab – Komma ist Pflicht.'),
+  k('k20', 'Er dachte nicht daran, die Anleitung zu lesen.', 'infinitiv', 'Verweiswort „daran“ – Komma ist Pflicht.'),
+  k('k21', 'Statt zu lernen, scrollte er stundenlang durch sein Handy.', 'infinitiv', '„statt … zu“ – Komma ist Pflicht.'),
+  k('k22', 'Ja, ich habe die Unterlagen bekommen.', 'einschub'),
+  k('k23', 'Er ist größer als sein Bruder.', 'kein-komma', 'Vergleich ohne Verb: kein Komma.'),
+  k('k24', 'Die Prüfung war leichter, als ich gedacht hatte.', 'kein-komma', 'Vergleich mit eigenem Verb = Nebensatz: Komma.'),
+  k('k25', 'Sowohl die Theorie als auch die Praxis sind wichtig.', 'konjunktionen', '„sowohl … als auch“: kein Komma.'),
+  k('k26', 'Weder der Lehrling noch der Geselle wusste Bescheid.', 'konjunktionen', '„weder … noch“: kein Komma.'),
+  k('k27', 'Die Lehrlinge, die im zweiten Lehrjahr sind, besuchen im Februar die Berufsschule.', 'nebensatz'),
+  k('k28', 'Der Kommentar, der am 3. März erschienen ist, hat viele Reaktionen ausgelöst.', 'nebensatz'),
+  k('k29', 'Ich komme heute später, denn der Zug hat Verspätung.', 'konjunktionen', 'Vor „denn“ steht ein Komma.'),
+  k('k30', 'Die Maschine läuft(,) und die Kollegen machen Pause.', 'konjunktionen', 'Zwei vollständige Hauptsätze mit „und“: Das Komma ist freigestellt.'),
+  k('k31', 'Dass die Lehre oft unterschätzt wird, ärgert viele Fachkräfte.', 'nebensatz', 'Der dass-Satz steht vorne – Komma vor dem Hauptsatz.'),
+  k('k32', 'Der Lehrling, dessen Werkstück am genauesten war, bekam ein Lob.', 'nebensatz'),
+  k('k33', 'Er sagte, er komme später.', 'anfuehrung', 'Indirekte Rede wird mit Komma angeschlossen.'),
+  k('k34', 'Wir trafen uns um sieben, besprachen den Auftrag und begannen sofort.', 'aufzaehlung'),
+  k('k35', 'Nach der langen Schicht in der Werkshalle gingen wir müde nach Hause.', 'kein-komma', 'Langer Satzanfang ohne eigenes Verb – kein Komma.'),
+  k('k36', 'Die meisten Jugendlichen in Österreich besitzen ein eigenes Smartphone.', 'kein-komma', 'Zwischen Subjekt und Prädikat steht kein Komma.'),
+  k('k37', 'Alle Teilnehmer, die das Projekt abgeschlossen haben, erhalten ein Zertifikat.', 'nebensatz'),
+  k('k38', 'Ich freue mich darauf, dich zu sehen.', 'infinitiv', 'Verweiswort „darauf“ – Komma ist Pflicht.'),
+  k('k39', 'Das Werkstück, das du gefräst hast, ist um zwei Zehntel zu groß.', 'nebensatz'),
+  k('k40', 'Bitte prüfe, ob alle Schrauben fest angezogen sind.', 'nebensatz'),
+  k('k41', 'Das war knapp, aber wir haben den Termin geschafft.', 'konjunktionen'),
+  k('k42', 'Die Berufsschule beginnt heuer im Jänner.', 'kein-komma', 'Ein einfacher Hauptsatz – hier ist kein Komma nötig.'),
+  k('k43', 'Obwohl er müde war, blieb er bis zum Schluss.', 'nebensatz'),
+  k('k44', 'Frau Huber, unsere Deutschlehrerin, korrigiert die Texte sehr genau.', 'einschub'),
+  k('k45', 'Anstatt die Anleitung zu lesen, probierte er einfach herum.', 'infinitiv'),
+  k('k46', 'Wer pünktlich abgibt, bekommt rascher Feedback.', 'nebensatz', 'Der Nebensatz „Wer … abgibt“ ist das Subjekt – trotzdem Komma vor dem Hauptsatz.'),
+];
+
+const uebungen: Aufgabe[] = [
+  {
+    id: 'u01', typ: 'mc', regel: 'aufzaehlung',
+    frage: 'Welcher Satz ist richtig?',
+    optionen: ['Ich lese Zeitungen, Bücher und Blogs.', 'Ich lese Zeitungen, Bücher, und Blogs.', 'Ich lese Zeitungen Bücher und Blogs.', 'Ich lese, Zeitungen, Bücher und Blogs.'],
+    loesung: 0,
+    erklaerung: 'In der Aufzählung ersetzt „und“ das Komma.',
+  },
+  {
+    id: 'u02', typ: 'luecke', regel: 'nebensatz',
+    frage: '*das* oder *dass*? Wähle das richtige Wort.',
+    text: 'Ich hoffe, [dass|das] du das Werkstück fertig bekommst. Das Werkstück, [das|dass] du gestern gedreht hast, war perfekt. Es ist wichtig, [dass|das] [das|dass] Protokoll vollständig ist.',
+    erklaerung: 'Ersatzprobe: Passt *dieses* oder *welches*, schreibst du *das*.',
+  },
+  {
+    id: 'u03', typ: 'luecke', regel: 'anfuehrung',
+    frage: 'Welches Zeichen fehlt?',
+    text: 'Er sagte[:|,|.] „Ich komme später.“',
+    erklaerung: 'Steht der Begleitsatz vor der wörtlichen Rede, folgt ein Doppelpunkt.',
+  },
+  {
+    id: 'u04', typ: 'luecke', regel: 'doppelpunkt',
+    frage: 'Welches Zeichen passt?',
+    text: 'Meine Meinung ist klar[:|,|;] Wir müssen handeln.',
+    erklaerung: 'Der Doppelpunkt kündigt die Meinung an. Weil ein vollständiger Satz folgt, geht es groß weiter.',
+  },
+  {
+    id: 'u05', typ: 'luecke', regel: 'satzende',
+    frage: 'Setze die Satzschlusszeichen.',
+    text: 'Wie lange noch[?|.|!] Das muss sich ändern[!|?|,]',
+    erklaerung: 'Direkte (auch rhetorische) Frage → Fragezeichen; Ausruf → Rufzeichen.',
+  },
+  {
+    id: 'u06', typ: 'kategorien', regel: 'konjunktionen',
+    frage: 'Steht vor diesem Wort ein Komma, wenn es zwei Satzteile verbindet?',
+    kategorien: ['Komma', 'kein Komma'],
+    elemente: [['aber', 0], ['sondern', 0], ['denn', 0], ['jedoch', 0], ['sowie', 1], ['sowohl … als auch', 1], ['weder … noch', 1], ['beziehungsweise', 1]],
+  },
+  {
+    id: 'u07', typ: 'kategorien', regel: 'infinitiv',
+    frage: 'Infinitivgruppen: Ist das Komma Pflicht oder freigestellt?',
+    kategorien: ['Pflicht', 'freigestellt'],
+    elemente: [
+      ['Sie lernt⎵um die Matura zu bestehen.', 0],
+      ['Er hat die Absicht⎵früh zu beginnen.', 0],
+      ['Ich freue mich darauf⎵dich zu sehen.', 0],
+      ['Er versuchte⎵die Maschine zu reparieren.', 1],
+      ['Sie beschloss⎵mehr zu üben.', 1],
+      ['Ohne zu fragen⎵nahm er das Werkzeug.', 0],
+    ],
+    erklaerung: 'Pflicht bei um/ohne/statt/anstatt/außer/als + zu, bei Abhängigkeit von einem Substantiv und bei Verweiswörtern.',
+  },
+  {
+    id: 'u08', typ: 'mc', regel: 'kein-komma',
+    frage: 'Welcher Satz enthält einen Kommafehler?',
+    optionen: ['Die Autorin des Kommentars, kritisiert die Medien.', 'Die Autorin, die den Kommentar verfasste, kritisiert die Medien.', 'Die Autorin kritisiert die Medien, weil sie übertreiben.', 'Die Autorin kritisiert vor allem die Medien.'],
+    loesung: 0,
+    erklaerung: 'Zwischen Subjekt („Die Autorin des Kommentars“) und Prädikat („kritisiert“) steht nie ein Komma.',
+  },
+  {
+    id: 'u09', typ: 'mc', regel: 'kein-komma',
+    frage: 'Welcher Vergleich ist richtig geschrieben?',
+    optionen: ['Er ist schneller als sein Kollege.', 'Er ist schneller, als sein Kollege.', 'Er ist schneller als, sein Kollege.', 'Er ist schneller als sein Kollege, dachte.'],
+    loesung: 0,
+    erklaerung: 'Vergleich ohne eigenes Verb: kein Komma vor „als“.',
+  },
+  {
+    id: 'u10', typ: 'zuordnen', regel: 'ueberblick',
+    frage: 'Ordne jedem Zeichen seine Hauptaufgabe zu.',
+    paare: [['Doppelpunkt', 'kündigt etwas an'], ['Strichpunkt', 'trennt stärker als ein Komma'], ['Gedankenstrich', 'Einschub oder Pause'], ['Anführungszeichen', 'wörtliche Rede und Zitat'], ['Rufzeichen', 'Ausruf und Aufforderung']],
+  },
+  {
+    id: 'u11', typ: 'mc', regel: 'anfuehrung',
+    frage: 'Welche wörtliche Rede ist richtig gesetzt?',
+    optionen: ['„Ich komme später“, sagte sie.', '„Ich komme später.“, sagte sie.', '„Ich komme später“ sagte sie.', '"Ich komme später", sagte sie.'],
+    loesung: 0,
+    erklaerung: 'Begleitsatz danach: Der Punkt der wörtlichen Rede fällt weg, nach dem schließenden Anführungszeichen steht ein Komma. Deutsche Anführungszeichen: unten „ und oben “.',
+  },
+  {
+    id: 'u12', typ: 'mc', regel: 'anfuehrung',
+    frage: 'Welche Form passt in eine **Zusammenfassung**?',
+    optionen: ['Der Autor meint, die Lehre werde unterschätzt.', 'Der Autor meint: „Die Lehre wird unterschätzt.“', 'Der Autor meint, „die Lehre werde unterschätzt.“', 'Der Autor meint die Lehre wird unterschätzt!'],
+    loesung: 0,
+    erklaerung: 'In der Zusammenfassung gibst du Aussagen in **indirekter Rede** wieder: ohne Anführungszeichen, im Konjunktiv I, mit Komma.',
+  },
+  {
+    id: 'u13', typ: 'mc', regel: 'satzende',
+    frage: 'Welcher Satz ist richtig?',
+    optionen: ['Er fragt, ob die Matura schwer ist.', 'Er fragt, ob die Matura schwer ist?', 'Er fragt ob die Matura schwer ist.', 'Er fragt: ob die Matura schwer ist?'],
+    loesung: 0,
+    erklaerung: 'Indirekte Frage = Nebensatz: Komma davor, Punkt am Ende, kein Fragezeichen.',
+  },
+  {
+    id: 'u14', typ: 'mc', regel: 'textsorten',
+    frage: 'Wie beginnt ein Leserbrief richtig?',
+    optionen: ['Sehr geehrte Redaktion, mit Interesse habe ich …', 'Sehr geehrte Redaktion! Mit Interesse habe ich …', 'Sehr geehrte Redaktion. Mit Interesse habe ich …', 'Sehr geehrte Redaktion: mit Interesse habe ich …'],
+    loesung: 0,
+    erklaerung: 'Nach der Anrede steht ein Komma, danach geht es **klein** weiter.',
+  },
+  {
+    id: 'u15', typ: 'mehrfach', regel: 'nebensatz',
+    frage: 'In welchen Sätzen fehlt ein Komma? (Mehrere richtig)',
+    optionen: ['Der Text den wir lesen, ist aktuell.', 'Ich glaube dass der Text wichtig ist.', 'Wir lesen den Text und diskutieren ihn.', 'Weil es regnete blieben wir drinnen.', 'Er ist älter als ich.'],
+    loesungen: [0, 1, 3],
+  },
+  {
+    id: 'u16', typ: 'mc', regel: 'doppelpunkt',
+    frage: 'Wo ist der Gedankenstrich richtig verwendet?',
+    optionen: ['Die Matura – für viele ein Meilenstein – beginnt im Mai.', 'Die Matura - für viele ein Meilenstein - beginnt im Mai.', 'Die Matura – für viele ein Meilenstein beginnt im Mai.', 'Die Matura für viele – ein Meilenstein – beginnt im Mai.'],
+    loesung: 0,
+    erklaerung: 'Langer Strich (–), beim Einschub paarweise.',
+  },
+  {
+    id: 'u17', typ: 'mc', regel: 'doppelpunkt',
+    frage: 'Welcher Satz verwendet den Strichpunkt richtig?',
+    optionen: ['Die einen lernen allein; die anderen üben in Gruppen.', 'Ich lerne viel; weil die Matura naht.', 'Wir brauchen; Zeit und Geld.', 'Er sagte; dass er kommt.'],
+    loesung: 0,
+    erklaerung: 'Der Strichpunkt trennt gleichrangige Hauptsätze. Vor Nebensätzen steht ein Komma.',
+  },
+  {
+    id: 'u18', typ: 'luecke', regel: 'infinitiv',
+    frage: 'Komma oder nicht? Wähle für jede Lücke.',
+    text: 'Er hatte keine Lust[,|] die Anleitung zu lesen. Statt zu fragen[,|] probierte er einfach herum. Am Ende freute er sich darauf[,|] endlich nach Hause zu gehen.',
+    erklaerung: '„Lust“ ist ein Substantiv, „statt … zu“ verlangt ein Komma und „darauf“ ist ein Verweiswort – dreimal Pflicht.',
+  },
+  {
+    id: 'u19', typ: 'mc', regel: 'einschub',
+    frage: 'Welcher Satz ist richtig?',
+    optionen: ['Herr Novak, unser Ausbildner, ist heute krank.', 'Herr Novak, unser Ausbildner ist heute krank.', 'Herr Novak unser Ausbildner, ist heute krank.', 'Herr Novak, unser, Ausbildner ist heute krank.'],
+    loesung: 0,
+    erklaerung: 'Einschübe beidseitig abtrennen.',
+  },
+  {
+    id: 'u20', typ: 'reihenfolge', regel: 'checkliste',
+    frage: 'Bring die Schritte zur Fehlerkontrolle am Ende der Matura in eine sinnvolle Reihenfolge.',
+    elemente: ['Text einmal ganz auf Inhalt und Aufbau lesen', 'Satz für Satz auf Kommas prüfen (Nebensätze, Einschübe)', 'Satzschlusszeichen, Zitate und Anführungszeichen prüfen', 'Unsichere Wörter im Wörterbuch nachschlagen', 'Wortanzahl kontrollieren'],
+  },
+];
+
+/** Fehlertexte: {falsch|richtig|Erklärung} */
+const korrektur: Kapitel['korrektur'] = [
+  {
+    id: 'f01', typ: 'fehler', regel: 'textsorten',
+    frage: 'Textkorrektur: Leserbrief',
+    text: 'Sehr geehrte {Redaktion!|Redaktion,|Nach der Anrede steht ein Komma.} {Ich|ich|Nach der Anrede mit Komma geht es klein weiter.} habe Ihren Kommentar über die Lehre mit Matura gelesen. Der Autor {behauptet|behauptet,|Komma vor dem dass-Satz.} dass Lehrlinge zu wenig Zeit zum Lernen hätten. Mein Betrieb, ein Maschinenbauer aus der {Steiermark|Steiermark,|Der Einschub wird beidseitig abgetrennt.} unterstützt uns sehr. Wir bekommen Lernzeit, {Unterlagen,|Unterlagen|Vor „und“ in der Aufzählung steht kein Komma.} und Nachhilfe. Ich lerne jeden {Abend|Abend,|„um … zu“ – Komma ist Pflicht.} um die Matura zu schaffen. Die {Lehrlinge,|Lehrlinge|Zwischen Subjekt und Prädikat steht kein Komma.} brauchen vor allem Anerkennung. Mit freundlichen {Grüßen,|Grüßen|Nach der Grußformel steht kein Satzzeichen.} Jonas Berger',
+  },
+  {
+    id: 'f02', typ: 'fehler', regel: 'nebensatz',
+    frage: 'Textkorrektur: Kommentar',
+    text: 'Viele {glauben|glauben,|Komma vor dem dass-Satz.} {das|dass|Konjunktion „dass“ – „dieses“ oder „welches“ passt hier nicht.} künstliche Intelligenz bald jede Arbeit erledigt. Doch wer eine CNC-Fräse {programmiert|programmiert,|Der vorangestellte Nebensatz wird abgetrennt.} weiß es besser. Ein Ausbildner sagte mir {kürzlich,|kürzlich:|Vor wörtlicher Rede mit vorangestelltem Begleitsatz steht ein Doppelpunkt.} „Die Maschine denkt nicht mit – du schon.“ Wir sollten KI {nutzen|nutzen,|Vor „aber“ steht ein Komma.} aber ihr nicht blind vertrauen. Die entscheidende Frage {lautet,|lautet:|Der Doppelpunkt kündigt die Frage an.} Wer behält die {Kontrolle.|Kontrolle?|Direkte Frage → Fragezeichen.}',
+  },
+  {
+    id: 'f03', typ: 'fehler', regel: 'anfuehrung',
+    frage: 'Textkorrektur: Zusammenfassung',
+    text: 'Im Bericht „Fachkräfte dringend gesucht“ erklärt die {Autorin|Autorin,|Komma vor dem dass-Satz.} dass viele Betriebe keine Lehrlinge mehr finden. Sie {meint|meint,|Indirekte Rede wird mit Komma angeschlossen.} die Branche müsse attraktiver werden. Als Gründe nennt sie niedrige Einstiegsgehälter, das schlechte {Image,|Image|Vor „und“ in der Aufzählung steht kein Komma.} und fehlende Aufstiegschancen. Betriebe, die ihre Lehrlinge gezielt {fördern|fördern,|Der eingeschobene Relativsatz braucht auch hinten ein Komma.} hätten laut der Autorin weniger Probleme. Ob sich die Lage bald {bessert?|bessert,|Indirekte Frage: kein Fragezeichen; der ob-Satz wird mit Komma abgetrennt.} lässt sie offen. Abschließend betont {sie|sie,|Komma vor dem Nebensatz mit „wie“.} wie wichtig gut ausgebildete Fachkräfte seien.',
+  },
+  {
+    id: 'f04', typ: 'fehler', regel: 'doppelpunkt',
+    frage: 'Textkorrektur: Erörterung',
+    text: 'Eine Lehre ist oft {praxisnäher,|praxisnäher|Vergleich ohne Verb: kein Komma vor „als“.} als ein Studium. Die Lehre mit Matura {-|–|Gedankenstrich (–), nicht Bindestrich (-).} für viele ein echtes Erfolgsmodell {-|–|Gedankenstrich (–), paarweise beim Einschub.} verbindet Praxis und Theorie. Trotzdem ist dieser Weg {anstrengender|anstrengender,|Vergleich mit eigenem Verb („glauben“) = Nebensatz: Komma.} als viele glauben. Man braucht {dafür:|dafür|Hier wird nichts angekündigt – kein Doppelpunkt.} Disziplin, Zeit und Unterstützung. Wer {durchhält|durchhält,|Der Nebensatz „Wer durchhält“ wird abgetrennt.} wird belohnt. {Fazit.|Fazit:|Der Doppelpunkt kündigt das Fazit an.} Die Lehre mit Matura lohnt sich.',
+  },
+];
+
+export const zeichensetzung: Kapitel = {
+  id: 'zeichensetzung',
+  titel: 'Zeichensetzung',
+  kurz: 'Komma-Regeln, Satzzeichen, wörtliche Rede und Zitate',
+  abzeichen: { symbol: '✏️', name: 'Komma-Profi' },
+  lernziel: 'Du setzt Kommas bei Aufzählungen, Einschüben, Nebensätzen, Konjunktionen und Infinitivgruppen sicher, verwendest Doppelpunkt, Strichpunkt und Gedankenstrich gezielt und gibst Reden und Zitate korrekt wieder.',
+  abschnitte,
+  uebungen,
+  kommaPool,
+  korrektur,
+  schreibaufgabe: 'leserbrief-handy',
+  testMinuten: 12,
+  test: () => mischen([
+    ...auswahl(kommaPool, 6),
+    ...auswahl(uebungen.filter((u) => u.typ !== 'reihenfolge'), 6),
+    ...auswahl(korrektur, 1),
+  ]),
+};
