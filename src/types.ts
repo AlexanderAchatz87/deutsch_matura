@@ -30,7 +30,8 @@ interface AufgabeBasis {
 export interface AufgabeMC extends AufgabeBasis { typ: 'mc'; optionen: string[]; loesung: number; fest?: boolean }
 /** Mehrfachauswahl: alle richtigen Optionen müssen gewählt werden. */
 export interface AufgabeMehrfach extends AufgabeBasis { typ: 'mehrfach'; optionen: string[]; loesungen: number[] }
-export interface AufgabeText extends AufgabeBasis { typ: 'text'; loesungen: string[]; platzhalter?: string }
+/** Freitext; `exakt`: Groß-/Kleinschreibung zählt (für Rechtschreibaufgaben). */
+export interface AufgabeText extends AufgabeBasis { typ: 'text'; loesungen: string[]; platzhalter?: string; exakt?: boolean }
 export interface AufgabeZuordnen extends AufgabeBasis { typ: 'zuordnen'; paare: [string, string][] }
 /** Elemente in Kategorien einsortieren. */
 export interface AufgabeKategorien extends AufgabeBasis { typ: 'kategorien'; kategorien: string[]; elemente: [string, number][] }
@@ -53,7 +54,7 @@ export type Aufgabe =
   | AufgabeMC | AufgabeMehrfach | AufgabeText | AufgabeZuordnen | AufgabeKategorien | AufgabeReihenfolge
   | AufgabeKomma | AufgabeFehler | AufgabeLuecke;
 
-export type SchrittId = 'lernen' | 'ueben' | 'komma' | 'korrektur' | 'schreiben' | 'test';
+export type SchrittId = 'lernen' | 'ueben' | 'training' | 'korrektur' | 'schreiben' | 'test';
 
 export interface Kapitel {
   id: string;
@@ -65,12 +66,16 @@ export interface Kapitel {
   abschnitte: Abschnitt[];
   /** Gemischte Übungen (MC, Lücke, Kategorien …). */
   uebungen: Aufgabe[];
-  /** Pool für das Komma-Training (zufällige Runden). */
-  kommaPool: AufgabeKomma[];
+  /** Schnelltraining mit zufälligen Runden (z. B. Komma-Training). */
+  training: { titel: string; info: string; text: string; pool: Aufgabe[] };
   /** Längere Texte zur Fehlersuche/Textkorrektur. */
   korrektur: AufgabeFehler[];
+  /** Worauf bei der Textkorrektur zu achten ist. */
+  korrekturHinweis: string;
   /** Id der Schreibaufgabe in der Schreibwerkstatt. */
   schreibaufgabe?: string;
+  /** Einleitung zum Schreibschritt: Wie hängt das Kapitel mit dem Schreiben zusammen? */
+  schreibHinweis?: string;
   /** Erzeugt einen neuen Kapiteltest. */
   test: () => Aufgabe[];
   /** Zeitlimit des Kapiteltests im Prüfungsmodus (Minuten). */

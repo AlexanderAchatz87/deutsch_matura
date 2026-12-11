@@ -2,7 +2,7 @@ import { BEREICHE } from '../content/kurs';
 import { SCHREIBAUFGABEN } from '../content/schreibaufgaben';
 import { useFortschritt, BESTEHEN, serie } from '../lib/fortschritt';
 import { gehe } from '../lib/route';
-import { SCHRITTE } from './Kapitel';
+import { ANZAHL_SCHRITTE } from './Kapitel';
 
 export function Start() {
   const { stand } = useFortschritt();
@@ -21,7 +21,8 @@ export function Start() {
             und dir mit deinem KI-Tool Feedback nach dem offiziellen Beurteilungsraster holst.
           </p>
           <div className="knopf-gruppe">
-            <button className="knopf primaer" onClick={() => gehe('kapitel', 'zeichensetzung', 'komma')}>⚡ 5-Minuten-Training: Kommas</button>
+            <button className="knopf primaer" onClick={() => gehe('kapitel', 'rechtschreibung', 'training')}>⚡ 5 Minuten Rechtschreibung</button>
+            <button className="knopf primaer" onClick={() => gehe('kapitel', 'zeichensetzung', 'training')}>⚡ 5 Minuten Kommas</button>
             <button className="knopf" onClick={() => gehe('schreiben')}>✒️ Text schreiben</button>
           </div>
         </div>
@@ -40,7 +41,7 @@ export function Start() {
           {BEREICHE.map((b) => {
             const k = b.kapitel;
             const ks = stand.k[b.id];
-            const anteil = ks ? ks.s.length / SCHRITTE.length : 0;
+            const anteil = ks ? ks.s.length / ANZAHL_SCHRITTE : 0;
             const ok = (ks?.t ?? 0) >= BESTEHEN;
             return (
               <button key={b.id} className={'modul-kachel' + (k ? '' : ' bald') + (ok ? ' bestanden' : '')} disabled={!k} onClick={() => gehe('kapitel', b.id)}>
@@ -75,7 +76,7 @@ export function Start() {
           <div className="modul-kachel bald">
             <span className="nummer">＋</span>
             <span className="kachel-titel">Weitere Textsorten</span>
-            <span className="kachel-themen">Zusammenfassung, Kommentar, Meinungsrede, Erörterung, Textanalyse, Textinterpretation</span>
+            <span className="kachel-themen">Kommentar, Meinungsrede, Erörterung, Textanalyse, Textinterpretation</span>
             <span className="kachel-status">in Vorbereitung</span>
           </div>
         </div>

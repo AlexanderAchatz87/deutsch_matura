@@ -9,20 +9,28 @@ import { Ablauf } from './aufgaben/Ablauf';
 import { Schreibaufgabe } from './Werkstatt';
 import { schreibaufgabe } from '../content/schreibaufgaben';
 
-export const SCHRITTE: { id: SchrittId; titel: string; info: string }[] = [
-  { id: 'lernen', titel: 'Regeln', info: 'kurz und klar' },
-  { id: 'ueben', titel: 'Üben', info: 'gemischte Aufgaben' },
-  { id: 'komma', titel: 'Komma-Training', info: 'Kommas antippen' },
-  { id: 'korrektur', titel: 'Textkorrektur', info: 'Fehler finden' },
-  { id: 'schreiben', titel: 'Schreiben', info: 'Leserbrief + KI-Feedback' },
-  { id: 'test', titel: 'Kapiteltest', info: `Abzeichen ab ${BESTEHEN} %` },
-];
+/** Die sechs Schritte eines Kapitels; Training und Schreibaufgabe sind je Kapitel verschieden. */
+export function schritte(k: Kapitel): { id: SchrittId; titel: string; info: string }[] {
+  const a = k.schreibaufgabe ? schreibaufgabe(k.schreibaufgabe) : undefined;
+  return [
+    { id: 'lernen', titel: 'Regeln', info: 'kurz und klar' },
+    { id: 'ueben', titel: 'Üben', info: 'gemischte Aufgaben' },
+    { id: 'training', titel: k.training.titel, info: k.training.info },
+    { id: 'korrektur', titel: 'Textkorrektur', info: 'Fehler finden' },
+    { id: 'schreiben', titel: 'Schreiben', info: a ? `${a.textsorte} + KI-Feedback` : 'Text + KI-Feedback' },
+    { id: 'test', titel: 'Kapiteltest', info: `Abzeichen ab ${BESTEHEN} %` },
+  ];
+}
+export const ANZAHL_SCHRITTE = 6;
 
 const RUNDE = 10;
 
-export function KapitelAnsicht({ k, schritt: roh }: { k: Kapitel; schritt?: string }) {
+export function KapitelAnsicht({ k, schritt: rohSchritt }: { k: Kapitel; schritt?: string }) {
+  let roh = rohSchritt;
   const f = useFortschritt();
   const ks = f.stand.k[k.id] ?? { s: [] };
+  const SCHRITTE = useMemo(() => schritte(k), [k]);
+  if (roh === 'komma') roh = 'training'; // alte Direktlinks
   const schritt: SchrittId = SCHRITTE.some((s) => s.id === roh) ? (roh as SchrittId) : (SCHRITTE.find((s) => !ks.s.includes(s.id))?.id ?? 'lernen');
   const inhalt = useRef<HTMLDivElement>(null);
   const navi = useRef<HTMLOListElement>(null);
@@ -78,26 +86,26 @@ export function KapitelAnsicht({ k, schritt: roh }: { k: Kapitel; schritt?: stri
 
           {schritt === 'ueben' && (
             <Runde
-              key="ueben" ueberzeile="Üben" titel="Gemischte Aufgaben"
+              key={'ueben-' + k.id} ueberzeile="Üben" titel="Gemischte Aufgaben"
               text={`Jede Runde stellt ${RUNDE} Aufgaben aus einem Pool von ${k.uebungen.length} zusammen. Falsch beantwortete Aufgaben kommen am Ende noch einmal.`}
               neu={() => auswahl(k.uebungen, RUNDE)} regeln={regeln}
               onFertig={() => fertig('ueben')} weiter={weiterNach('ueben')}
             />
           )}
 
-          {schritt === 'komma' && (
+          {schritt === 'training' && (
             <Runde
-              key="komma" ueberzeile="Komma-Training" titel="Setz die Kommas"
-              text={`${RUNDE} Sätze pro Runde aus einem Pool von ${k.kommaPool.length}. Tippe auf die Lücke zwischen zwei Wörtern, um ein Komma zu setzen. Ideal für zwischendurch – z. B. in der Pause in der Berufsschule.`}
-              neu={() => auswahl(k.kommaPool, RUNDE)} regeln={regeln}
-              onFertig={(r, g) => { if (r / g >= 0.8) fertig('komma'); }} weiter={weiterNach('komma')}
+              key={'training-' + k.id} ueberzeile="Training" titel={k.training.titel}
+              text={`${RUNDE} Aufgaben pro Runde aus einem Pool von ${k.training.pool.length}. ${k.training.text} Ab 80 % ist der Schritt erledigt.`}
+              neu={() => auswahl(k.training.pool, RUNDE)} regeln={regeln}
+              onFertig={(r, g) => { if (r / g >= 0.8) fertig('training'); }} weiter={weiterNach('training')}
             />
           )}
 
           {schritt === 'korrektur' && (
             <Runde
-              key="korrektur" ueberzeile="Textkorrektur" titel="Finde die Fehler"
-              text="Lies jeden Text wie ein Korrektor bei der Matura: Tippe alle Wörter an, bei denen ein Satzzeichen fehlt, zu viel oder falsch ist. Danach siehst du die Korrekturen mit Begründung."
+              key={'korrektur-' + k.id} ueberzeile="Textkorrektur" titel="Finde die Fehler"
+              text={`Lies jeden Text wie ein Korrektor bei der Matura. ${k.korrekturHinweis} Danach siehst du die Korrekturen mit Begründung.`}
               neu={() => mischen(k.korrektur)} regeln={regeln}
               onFertig={() => fertig('korrektur')} weiter={weiterNach('korrektur')}
             />
@@ -163,7 +171,7 @@ function Schreiben({ k }: { k: Kapitel }) {
       <p className="ueberzeile">Schreiben</p>
       <h1>Jetzt anwenden: {a.textsorte}</h1>
       <p className="einleitung">
-        Zeichensetzung zählt bei der Matura zur <strong>normativen Sprachrichtigkeit</strong>. Schreib einen Leserbrief und achte dabei besonders auf deine Kommas.
+        {k.schreibHinweis && <>{inline(k.schreibHinweis)} </>}
         Danach holst du dir mit deinem KI-Tool ein Feedback nach dem offiziellen Beurteilungsraster.
       </p>
       <Schreibaufgabe a={a} onPrompt={() => f.schrittFertig(k.id, 'schreiben')} />
@@ -186,7 +194,7 @@ function Test({ k, regeln }: { k: Kapitel; regeln: Record<string, string> }) {
         <p className="ueberzeile">Kapiteltest</p>
         <h1>{k.titel} abschließen</h1>
         <div className="fall-karte">
-          <p>Der Test stellt <strong>13 Aufgaben</strong> neu zusammen: Komma-Sätze, gemischte Aufgaben und eine Textkorrektur.</p>
+          <p>Der Test stellt <strong>13 Aufgaben</strong> neu zusammen: Aufgaben aus dem {k.training.titel}, gemischte Aufgaben und eine Textkorrektur.</p>
           <ul>
             <li>Ab <strong>{BESTEHEN} %</strong> bekommst du das Abzeichen <strong>{k.abzeichen.symbol} {k.abzeichen.name}</strong> und 100 XP.</li>
             <li>Jede Aufgabe zählt nur einmal. Du kannst den Test beliebig oft wiederholen; gewertet wird dein bestes Ergebnis.</li>

@@ -164,7 +164,7 @@ export function Schreibaufgabe({ a, onPrompt }: { a: Aufgabe; onPrompt?: () => v
                   <textarea
                     className="schreibfeld" value={e.text} readOnly={gesperrt} lang="de-AT"
                     spellCheck={false} autoCorrect="off" autoCapitalize="sentences"
-                    placeholder={'Sehr geehrte Redaktion,\n\n…'}
+                    placeholder={a.textsorte === 'Leserbrief' ? 'Sehr geehrte Redaktion,\n\n…' : 'Hier schreibst du deinen Text …'}
                     onChange={(ev) => setE((x) => ({ ...x, text: ev.target.value }))}
                   />
                   <Wortzaehler woerter={woerter} bereich={a.woerter} absaetze={e.text.split(/\n\s*\n/).filter((x) => x.trim()).length} />
@@ -190,16 +190,19 @@ export function Schreibaufgabe({ a, onPrompt }: { a: Aufgabe; onPrompt?: () => v
   );
 }
 
+/** Zusammenfassung, Erörterung, Meinungsrede, Textanalyse … sind weiblich; Leserbrief, Kommentar männlich. */
+const weiblich = (t: string) => /(ung|rede|analyse|interpretation)$/i.test(t);
+
 function Aufgabenblatt({ a }: { a: Aufgabe }) {
   return (
     <>
       <section className="aufgabenblatt">
         <p className="ueberzeile">Aufgabenstellung</p>
         <h2>Thema: {a.thema}</h2>
-        <p><strong>Verfasse einen {a.textsorte}.</strong></p>
+        <p><strong>Verfasse {weiblich(a.textsorte) ? 'eine' : 'einen'} {a.textsorte}.</strong></p>
         <Text text={a.situation} />
         <p>Lies den Text <em>{a.beilage.titel}</em> von {a.beilage.autor} (Textbeilage 1).</p>
-        <p>Verfasse nun den {a.textsorte} und bearbeite dabei die folgenden Arbeitsaufträge:</p>
+        <p>Verfasse nun {weiblich(a.textsorte) ? 'die' : 'den'} {a.textsorte} und bearbeite dabei die folgenden Arbeitsaufträge:</p>
         <ul className="arbeitsauftraege">{a.arbeitsauftraege.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <p>Schreib zwischen <strong>{a.woerter[0]} und {a.woerter[1]} Wörter</strong>. Markiere Absätze mit einer Leerzeile.</p>
       </section>

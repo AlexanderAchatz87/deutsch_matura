@@ -11,7 +11,11 @@ function laden(): Stand {
     const roh = localStorage.getItem(SCHLUESSEL);
     if (roh) {
       const s = JSON.parse(roh) as Stand;
-      if (s.v === 1) return { ...leer(), ...s };
+      if (s.v === 1) {
+        // Schritt „komma“ heißt seit dem Kapitel Rechtschreibung allgemein „training“.
+        for (const k of Object.values(s.k ?? {})) k.s = k.s.map((x) => ((x as string) === 'komma' ? 'training' : x));
+        return { ...leer(), ...s };
+      }
     }
   } catch { /* beschädigt oder kein Speicher: neu beginnen */ }
   return leer();

@@ -1,8 +1,9 @@
 import type { Bereich, Kapitel } from '../types';
 import { zeichensetzung } from './zeichensetzung';
+import { rechtschreibung } from './rechtschreibung';
 
 export const BEREICHE: Bereich[] = [
-  { id: 'rechtschreibung', nummer: 1, titel: 'Rechtschreibung', themen: 'Groß- und Kleinschreibung, das/dass, s-Schreibung, Getrennt- und Zusammenschreibung' },
+  { id: 'rechtschreibung', nummer: 1, titel: 'Rechtschreibung', themen: 'das/dass, Groß- und Kleinschreibung, s-Laute, Getrennt- und Zusammenschreibung, Problemwörter', kapitel: rechtschreibung },
   { id: 'grammatik', nummer: 2, titel: 'Grammatik', themen: 'Zeiten und Zeitenfolge, Konjunktiv, Fälle, Kongruenz, Satzbau' },
   { id: 'zeichensetzung', nummer: 3, titel: 'Zeichensetzung', themen: 'Komma-Regeln, Satzzeichen, wörtliche Rede und Zitate', kapitel: zeichensetzung },
   { id: 'ausdruck', nummer: 4, titel: 'Ausdruck und Stil', themen: 'Wortwahl, Satzbau, Verknüpfungen, Umgangssprache vermeiden' },

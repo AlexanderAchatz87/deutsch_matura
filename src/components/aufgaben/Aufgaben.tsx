@@ -139,8 +139,9 @@ function TextEingabe({ a, beantwortet, onAntwort }: P<AufgabeText>) {
       platzhalter={a.platzhalter} beantwortet={beantwortet}
       klasse={beantwortet ? (beantwortet.ok ? 'richtig' : 'falsch') : ''}
       onPruefen={(w) => {
-        const r = textPruefen(w, a.loesungen);
-        onAntwort({ ok: r === 'richtig', text: w, hinweis: r === 'fast' ? 'Knapp daneben – bei der Rechtschreibung zählt jeder Buchstabe.' : undefined, loesung: a.loesungen[0] });
+        const r = textPruefen(w, a.loesungen, a.exakt);
+        const nurGross = r === 'fast' && a.exakt && a.loesungen.some((l) => l.trim().toLowerCase() === w.trim().replace(/[.,;:!?]+$/, '').toLowerCase());
+        onAntwort({ ok: r === 'richtig', text: w, hinweis: nurGross ? 'Achte auf die Groß- und Kleinschreibung.' : r === 'fast' ? 'Knapp daneben – bei der Rechtschreibung zählt jeder Buchstabe.' : undefined, loesung: a.loesungen[0] });
       }}
     />
   );

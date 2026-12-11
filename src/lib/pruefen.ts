@@ -20,13 +20,15 @@ function levenshtein(a: string, b: string): number {
  * Textantwort prüfen. Weil es hier um Rechtschreibung geht, gilt nur exakte Schreibung (ohne Satzzeichen)
  * als richtig; bei 1 Zeichen Abweichung gibt es den Hinweis „fast“ – das zählt aber als falsch.
  */
-export function textPruefen(eingabe: string, loesungen: string[]): 'richtig' | 'fast' | 'falsch' {
+export function textPruefen(eingabe: string, loesungen: string[], exakt = false): 'richtig' | 'fast' | 'falsch' {
   const e = normalisieren(eingabe);
   if (!e) return 'falsch';
+  const roh = (s: string) => s.trim().replace(/[.,;:!?]+$/, '').replace(/\s+/g, ' ');
   let fast = false;
   for (const l of loesungen) {
     const n = normalisieren(l);
-    if (n === e) return 'richtig';
+    if (n === e && (!exakt || roh(l) === roh(eingabe))) return 'richtig';
+    if (n === e) { fast = true; continue; }
     if (levenshtein(n, e) <= 1 || n.toLowerCase() === e.toLowerCase()) fast = true;
   }
   return fast ? 'fast' : 'falsch';

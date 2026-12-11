@@ -3,18 +3,18 @@
 E-Learning zur Vorbereitung auf die schriftliche Deutsch-Matura (SRDP) für den Kurs „Lehre mit Matura“.
 Ergänzt den Präsenzunterricht: Die Teilnehmer wiederholen und üben die Kursinhalte selbstständig – auch während der Berufsschulzeit.
 
-**Stand:** Demokapitel „Zeichensetzung“ + Schreibwerkstatt „Leserbrief“.
+**Stand:** Kapitel „Rechtschreibung“ und „Zeichensetzung“; Schreibwerkstatt mit Leserbrief und Zusammenfassung.
 
 ## Funktionen
 
-- **Kapitel** mit sechs Schritten: Regeln → Üben → Komma-Training → Textkorrektur → Schreiben → Kapiteltest
+- **Kapitel** mit sechs Schritten: Regeln → Üben → Training (z. B. Komma- oder Schreib-Training) → Textkorrektur → Schreiben → Kapiteltest
 - **Aufgabentypen:** Kommas setzen (antippen), Fehler finden, Lückentext, Single/Multiple Choice, Zuordnen, Kategorien, Reihenfolge
 - **Schreibwerkstatt** im SRDP-Format (Situation, Arbeitsaufträge, Textbeilage, Wortanzahl) mit Wortzähler, Checkliste, Steckbrief und Formulierungshilfen
 - **Prüfungsmodus** mit Timer (Kapiteltest und Schreibaufgabe; Hilfen ausgeblendet)
 - **KI-Feedback ohne Server:** Die App erzeugt einen Bewertungsauftrag mit Aufgabe, Textbeilage, Textsortenkriterien und dem offiziellen SRDP-Beurteilungsraster. Die Lernenden kopieren ihn in ihr eigenes KI-Tool – getippt oder als Foto des handschriftlichen Textes. Die Antwort endet mit einer `ERGEBNIS:`-Zeile, die in die App übernommen wird (Stufen je Dimension + Note).
 - **Gamification:** XP, Lernserie (Tage), Abzeichen pro Kapitel und für besondere Leistungen
 - Lernstand nur im Browser (`localStorage`), kein Login, keine Datenübertragung
-- Direktlinks, z. B. `#/kapitel/zeichensetzung/komma` oder `#/schreiben/leserbrief-handy`
+- Direktlinks, z. B. `#/kapitel/rechtschreibung/training` oder `#/schreiben/leserbrief-handy`
 
 ## Entwicklung
 
@@ -34,7 +34,8 @@ Einmalig nötig: im Repository unter **Settings → Pages → Build and deployme
 | Pfad | Inhalt |
 |---|---|
 | `src/content/kurs.ts` | die 8 Themenbereiche |
-| `src/content/zeichensetzung.ts` | Kapitel Zeichensetzung (Regeln, Übungen, Komma-Pool, Korrekturtexte, Test) |
+| `src/content/rechtschreibung.ts` | Kapitel Rechtschreibung |
+| `src/content/zeichensetzung.ts` | Kapitel Zeichensetzung |
 | `src/content/schreibaufgaben.ts` | Schreibaufgaben mit eigenen (fiktiven) Textbeilagen |
 | `src/lib/prompt.ts` | Bewertungsauftrag für die KI (SRDP-Raster) und Auslesen der ERGEBNIS-Zeile |
 | `src/lib/fortschritt.tsx` | Lernstand, XP, Serie, Abzeichen |
@@ -42,9 +43,11 @@ Einmalig nötig: im Repository unter **Settings → Pages → Build and deployme
 
 ### Inhalte schreiben
 
+- Ein Kapitel = eine Datei in `src/content/` (Regeln, Übungen, Training, Korrekturtexte, Test), eingetragen in `kurs.ts`
 - Komma-Sätze: richtig geschriebener Satz; `,` = Pflichtkomma, `(,)` = freigestellt
 - Fehlertexte: `{falsch|richtig|Erklärung}` an der Fehlerstelle
 - Lückentexte: `[richtig|falsch|falsch]` – die erste Option ist richtig, eine leere Option bedeutet „kein Zeichen“
+- Textaufgaben mit `exakt: true`: Groß- und Kleinschreibung zählt
 
 ## Quellen
 

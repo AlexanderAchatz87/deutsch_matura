@@ -71,6 +71,69 @@ Betriebe und Schulen müssen jetzt handeln. Ein klares Verbot schafft klare Rege
       'Umfang 270–330 Wörter',
     ],
   },
+  {
+    id: 'zusammenfassung-ki',
+    textsorte: 'Zusammenfassung',
+    thema: 'Künstliche Intelligenz in der Lehrwerkstatt',
+    situation: 'Für die Lehrlingszeitung deines Betriebs sollst du einen Bericht aus der Fachzeitschrift *Technik & Beruf* zusammenfassen. Die anderen Lehrlinge sollen so erfahren, wie künstliche Intelligenz die Ausbildung verändert – ohne den ganzen Bericht lesen zu müssen.',
+    arbeitsauftraege: [
+      'Gib wieder, wie der im Bericht vorgestellte Betrieb künstliche Intelligenz in der Ausbildung einsetzt.',
+      'Fasse die Vorteile und die Bedenken zusammen, die im Bericht genannt werden.',
+      'Gib die Einschätzung der Expertin zur Zukunft der Lehrberufe wieder.',
+    ],
+    woerter: [270, 330],
+    minuten: 75,
+    beilage: {
+      titel: 'Wenn die Maschine mitdenkt',
+      untertitel: 'Wie künstliche Intelligenz die Lehre im Maschinenbau verändert',
+      autor: 'Sabine Kreuzer',
+      quelle: 'Bericht in: Technik & Beruf (fiktive Fachzeitschrift), Ausgabe 11/2026',
+      text: `In der Lehrwerkstatt der Firma Brunner Präzisionstechnik ist es überraschend leise. Statt mit dem Messschieber stehen die Lehrlinge vor einem Bildschirm, auf dem ein frisch gefrästes Werkstück aus allen Richtungen zu sehen ist. Eine Kamera hat es fotografiert, ein Programm mit künstlicher Intelligenz vergleicht es in Sekunden mit der Zeichnung. Rot markiert sind die Stellen, an denen das Maß nicht stimmt.
+
+Seit einem Jahr setzt der mittelständische Betrieb, der in seiner Region rund 40 Lehrlinge ausbildet, auf diese Technik. „Früher haben unsere Lehrlinge oft erst am nächsten Tag erfahren, was schiefgelaufen ist“, erklärt Ausbildungsleiter Thomas Huber. „Heute sehen sie den Fehler sofort und können gleich überlegen, woran es lag.“ Nach Angaben des Unternehmens ist der Ausschuss in der Lehrwerkstatt seither deutlich gesunken. Zusätzlich nutzt der Betrieb einen digitalen Assistenten, der Fragen zu Werkstoffen, Schnittdaten oder Sicherheitsvorschriften beantwortet – auch dann, wenn gerade kein Ausbildner Zeit hat.
+
+Die Lehrlinge selbst sind großteils begeistert. Der 17-jährige Elias, der im zweiten Lehrjahr ist, schätzt vor allem die schnelle Rückmeldung: „Ich lerne mehr, weil ich meine Fehler sofort verstehe.“ Seine Kollegin Lea sieht einen weiteren Vorteil: Wer im Umgang mit solchen Systemen geübt sei, habe später bessere Chancen am Arbeitsmarkt.
+
+Doch es gibt auch Bedenken. Ältere Fachkräfte im Betrieb befürchten, dass grundlegende Fertigkeiten verloren gehen. Wer sich nur auf die Kamera verlasse, lerne nicht mehr, ein Werkstück selbst sauber zu vermessen. Der Betriebsrat weist außerdem darauf hin, dass die Systeme große Mengen an Daten sammeln, und fordert klare Regeln, wer diese Daten sehen darf. Ausbildungsleiter Huber nimmt die Einwände ernst: Im ersten Lehrjahr wird bei Brunner deshalb weiterhin ausschließlich von Hand gemessen.
+
+Auch die Berufsschulen reagieren. In einem Pilotprojekt wird erprobt, wie der Umgang mit künstlicher Intelligenz in den Unterricht eingebaut werden kann. Dabei geht es nicht nur um die Bedienung, sondern auch darum, die Ergebnisse kritisch zu prüfen.
+
+Die Bildungsforscherin Dr. Martina Leitgeb, die sich seit Jahren mit der Zukunft der Lehrberufe beschäftigt, hält die Entwicklung für unumkehrbar. Künstliche Intelligenz werde Fachkräfte nicht ersetzen, aber ihre Aufgaben verändern. Gefragt seien künftig Menschen, die Maschinen verstehen, Fehler erkennen und Verantwortung übernehmen. „Das Handwerk verschwindet nicht – es wird anspruchsvoller“, sagt Leitgeb. Entscheidend sei, dass Betriebe und Schulen die Grundlagen nicht vernachlässigen. Nur wer wisse, wie ein Maß zustande kommt, könne beurteilen, ob die Maschine richtig liegt.`,
+    },
+    steckbrief: [
+      { titel: 'Was ist eine Zusammenfassung?', text: 'Die **Komprimierung** einer oder mehrerer Textbeilagen: Du gibst die relevanten Informationen und die logisch-sachliche Struktur wieder – **unter den Gesichtspunkten, die die Aufgabenstellung vorgibt**. Du bewertest **nie** und nimmst nicht Stellung.' },
+      { titel: 'Eckdaten', text: '– Umfang: **270–330 Wörter**\n– Kontext: erforderlich (hier: Lehrlingszeitung)\n– Schreibhandlungen: beschreiben, erzählen, wiedergeben' },
+      { titel: 'Aufbau', text: '– **Einleitung:** Basisinformationen – Titel, Autorin, Textsorte, Medium, Datum bzw. Ausgabe und Thema in ein bis zwei Sätzen\n– **Hauptteil:** die Kernaussagen, gegliedert nach den Arbeitsaufträgen – nicht Absatz für Absatz nacherzählen\n– **Schluss:** kurzer Abschluss (z. B. die zentrale Aussage) – ohne eigene Meinung' },
+      { titel: 'Sprache', text: '– **Präsens**\n– eigene Worte, keine abgeschriebenen Sätze\n– Aussagen von Personen in **indirekter Rede** (Konjunktiv I): *Huber erklärt, die Lehrlinge sähen ihre Fehler sofort.*\n– abwechslungsreiche Redeeinleitungen: betont, erklärt, weist darauf hin, befürchtet, fordert' },
+      { titel: 'Typische Fehler', text: '– eigene Wertung („leider“, „zum Glück“, „interessant“)\n– zu nah am Originaltext, abgeschrieben\n– Details statt Kernaussagen\n– Basisinformationen in der Einleitung fehlen\n– nur nacherzählt („dann … danach …“)\n– immer nur „sagt“ als Redeeinleitung\n– Wortzahl unter 270 oder über 330' },
+    ],
+    checkliste: [
+      'Einleitung mit Titel, Autorin, Textsorte, Medium, Ausgabe und Thema',
+      'Einsatz der KI im Betrieb wiedergegeben (Arbeitsauftrag 1)',
+      'Vorteile und Bedenken zusammengefasst (Arbeitsauftrag 2)',
+      'Einschätzung der Expertin wiedergegeben (Arbeitsauftrag 3)',
+      'Nach Arbeitsaufträgen gegliedert, nicht Absatz für Absatz nacherzählt',
+      'Keine eigene Meinung, keine wertenden Wörter',
+      'Durchgehend Präsens, Redewiedergabe im Konjunktiv I ohne Anführungszeichen',
+      'Eigene Formulierungen, abwechslungsreiche Redeeinleitungen',
+      'Wortanzahl zwischen 270 und 330',
+      'Jedes dass geprüft, Nominalisierungen großgeschrieben, Fachwörter nachgeschlagen',
+    ],
+    formulierungshilfen: [
+      { titel: 'Einleitung', beispiele: ['Im Bericht „…“, der in der Ausgabe … der Fachzeitschrift … erschienen ist, beschreibt … , wie …', 'Thema des Berichts ist …'] },
+      { titel: 'Redewiedergabe', beispiele: ['Der Ausbildungsleiter erklärt, dass …', 'Laut der Expertin sei …', 'Ein Lehrling betont, er lerne …', 'Der Betriebsrat weist darauf hin, dass …', 'Ältere Fachkräfte befürchten, …'] },
+      { titel: 'Gliedern und verbinden', beispiele: ['Zunächst … / Darüber hinaus … / Dem stehen jedoch Bedenken gegenüber: …', 'Als Vorteil wird genannt, dass …', 'Abschließend …'] },
+    ],
+    kriterien: [
+      'Einleitung mit Basisinformationen: Titel, Autorin, Textsorte, Medium, Datum bzw. Ausgabe, Thema',
+      'Relevante Informationen unter den in der Aufgabenstellung genannten Gesichtspunkten wiedergegeben',
+      'Logisch-sachliche Struktur des Ausgangstextes erkennbar, nach Arbeitsaufträgen gegliedert statt nacherzählt',
+      'Keine Bewertung, keine eigene Stellungnahme, keine wertenden Wörter',
+      'Präsens als Grundzeit; Redewiedergabe in indirekter Rede (Konjunktiv I), ohne Anführungszeichen',
+      'Eigenständige Formulierungen statt Übernahmen aus der Textbeilage; abwechslungsreiche Redeeinleitungen',
+      'Umfang 270–330 Wörter',
+    ],
+  },
 ];
 
 export const schreibaufgabe = (id: string) => SCHREIBAUFGABEN.find((a) => a.id === id);

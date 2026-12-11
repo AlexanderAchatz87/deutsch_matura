@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** Einfaches Hash-Routing: #/kapitel/zeichensetzung/komma → ['kapitel', 'zeichensetzung', 'komma']. Links lassen sich so teilen. */
+/** Einfaches Hash-Routing: #/kapitel/zeichensetzung/training → ['kapitel', 'zeichensetzung', 'training']. Links lassen sich so teilen. */
 export function useRoute(): string[] {
   const lesen = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [r, setR] = useState(lesen);

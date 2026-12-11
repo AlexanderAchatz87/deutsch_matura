@@ -390,9 +390,16 @@ export const zeichensetzung: Kapitel = {
   lernziel: 'Du setzt Kommas bei Aufzählungen, Einschüben, Nebensätzen, Konjunktionen und Infinitivgruppen sicher, verwendest Doppelpunkt, Strichpunkt und Gedankenstrich gezielt und gibst Reden und Zitate korrekt wieder.',
   abschnitte,
   uebungen,
-  kommaPool,
+  training: {
+    titel: 'Komma-Training',
+    info: 'Kommas antippen',
+    text: 'Tippe auf die Lücke zwischen zwei Wörtern, um ein Komma zu setzen. Ideal für zwischendurch – z. B. in der Pause in der Berufsschule.',
+    pool: kommaPool,
+  },
   korrektur,
+  korrekturHinweis: 'Tippe alle Wörter an, bei denen ein Satzzeichen fehlt, zu viel oder falsch ist.',
   schreibaufgabe: 'leserbrief-handy',
+  schreibHinweis: 'Zeichensetzung zählt bei der Matura zur **normativen Sprachrichtigkeit**. Schreib einen Leserbrief und achte dabei besonders auf deine Kommas.',
   testMinuten: 12,
   test: () => mischen([
     ...auswahl(kommaPool, 6),
