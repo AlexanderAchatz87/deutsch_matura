@@ -23,6 +23,7 @@ export function Start() {
           <div className="knopf-gruppe">
             <button className="knopf primaer" onClick={() => gehe('kapitel', 'rechtschreibung', 'training')}>⚡ 5 Minuten Rechtschreibung</button>
             <button className="knopf primaer" onClick={() => gehe('kapitel', 'zeichensetzung', 'training')}>⚡ 5 Minuten Kommas</button>
+            <button className="knopf primaer" onClick={() => gehe('kapitel', 'grammatik', 'training')}>⚡ 5 Minuten Grammatik</button>
             <button className="knopf" onClick={() => gehe('schreiben')}>✒️ Text schreiben</button>
           </div>
         </div>

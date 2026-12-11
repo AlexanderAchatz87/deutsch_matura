@@ -3,7 +3,7 @@
 E-Learning zur Vorbereitung auf die schriftliche Deutsch-Matura (SRDP) für den Kurs „Lehre mit Matura“.
 Ergänzt den Präsenzunterricht: Die Teilnehmer wiederholen und üben die Kursinhalte selbstständig – auch während der Berufsschulzeit.
 
-**Stand:** Kapitel „Rechtschreibung“ und „Zeichensetzung“; Schreibwerkstatt mit Leserbrief und Zusammenfassung.
+**Stand:** Kapitel „Rechtschreibung“, „Grammatik“ und „Zeichensetzung“; Schreibwerkstatt mit Leserbrief und Zusammenfassung.
 
 ## Funktionen
 
@@ -35,6 +35,7 @@ Einmalig nötig: im Repository unter **Settings → Pages → Build and deployme
 |---|---|
 | `src/content/kurs.ts` | die 8 Themenbereiche |
 | `src/content/rechtschreibung.ts` | Kapitel Rechtschreibung |
+| `src/content/grammatik.ts` | Kapitel Grammatik (Zeiten, Konjunktiv, Fälle, Kongruenz, Satzbau) |
 | `src/content/zeichensetzung.ts` | Kapitel Zeichensetzung |
 | `src/content/schreibaufgaben.ts` | Schreibaufgaben mit eigenen (fiktiven) Textbeilagen |
 | `src/lib/prompt.ts` | Bewertungsauftrag für die KI (SRDP-Raster) und Auslesen der ERGEBNIS-Zeile |
