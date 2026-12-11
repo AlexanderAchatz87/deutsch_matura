@@ -1,4 +1,5 @@
 import type { Schreibaufgabe } from '../types';
+import { WEITERE_AUFGABEN } from './schreibaufgaben-lang';
 
 // Textbeilagen sind eigens für dieses Training verfasst; Zeitung und Autor sind erfunden.
 
@@ -134,6 +135,7 @@ Die Bildungsforscherin Dr. Martina Leitgeb, die sich seit Jahren mit der Zukunft
       'Umfang 270–330 Wörter',
     ],
   },
+  ...WEITERE_AUFGABEN,
 ];
 
 export const schreibaufgabe = (id: string) => SCHREIBAUFGABEN.find((a) => a.id === id);

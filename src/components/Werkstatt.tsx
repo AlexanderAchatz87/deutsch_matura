@@ -164,7 +164,7 @@ export function Schreibaufgabe({ a, onPrompt }: { a: Aufgabe; onPrompt?: () => v
                   <textarea
                     className="schreibfeld" value={e.text} readOnly={gesperrt} lang="de-AT"
                     spellCheck={false} autoCorrect="off" autoCapitalize="sentences"
-                    placeholder={a.textsorte === 'Leserbrief' ? 'Sehr geehrte Redaktion,\n\n…' : 'Hier schreibst du deinen Text …'}
+                    placeholder={a.textsorte === 'Leserbrief' ? 'Sehr geehrte Redaktion,\n\n…' : a.textsorte === 'Meinungsrede' ? 'Sehr geehrte …,\n\n…' : 'Hier schreibst du deinen Text …'}
                     onChange={(ev) => setE((x) => ({ ...x, text: ev.target.value }))}
                   />
                   <Wortzaehler woerter={woerter} bereich={a.woerter} absaetze={e.text.split(/\n\s*\n/).filter((x) => x.trim()).length} />
@@ -211,7 +211,7 @@ function Aufgabenblatt({ a }: { a: Aufgabe }) {
         <h3>{a.beilage.titel}</h3>
         {a.beilage.untertitel && <p className="beilage-unter">{a.beilage.untertitel}</p>}
         <p className="beilage-quelle">{a.beilage.autor && <>{a.beilage.autor} · </>}{a.beilage.quelle}</p>
-        <ol className="beilage-text">{a.beilage.text.split(/\n\n/).map((p, i) => <li key={i}>{p}</li>)}</ol>
+        <ol className="beilage-text">{a.beilage.text.split(/\n\n/).map((p, i) => <li key={i}>{inline(p)}</li>)}</ol>
       </article>
     </>
   );
